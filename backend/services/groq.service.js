@@ -23,17 +23,17 @@ const LENGTH_CONFIG = {
   short: {
     instruction:
       "Write a concise summary in 2-4 sentences (roughly 60-100 words). Capture only the single most important takeaway.",
-    max_tokens: 500,
+    max_tokens: 3000,
   },
   medium: {
     instruction:
-      "Write a summary in 2-3 short paragraphs (roughly 150-250 words). Cover the main points and any notable supporting details.",
-    max_tokens: 1000,
+      "Write a summary in 3-5 sentences covering the most important information.",
+    max_tokens: 4000,
   },
   long: {
     instruction:
-      "Write a thorough summary (roughly 350-500 words). Cover all major points, structure it with short paragraphs, and preserve important details, numbers, and names.",
-    max_tokens: 1800,
+      "Write a thorough summary covering the major points, important details, numbers, and names.",
+    max_tokens: 6000,
   },
 };
 
@@ -89,7 +89,29 @@ ${config.instruction}
   model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
   temperature: 0.3,
   max_tokens: config.max_tokens,
-  response_format: { type: "json_object" },
+  response_format: {
+    type: "json_schema",
+    json_schema: {
+      name: "document_summary",
+      strict: true,
+      schema: {
+        type: "object",
+        properties: {
+          summary: {
+            type: "string",
+          },
+          keyPoints: {
+            type: "array",
+            items: {
+              type: "string",
+            },
+          },
+        },
+        required: ["summary", "keyPoints"],
+        additionalProperties: false,
+      },
+    },
+  },
   messages: [
     { role: "system", content: systemPrompt },
     { role: "user", content: `Document text:\n\n${truncated}` },
