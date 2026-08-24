@@ -54,7 +54,7 @@ Open http://localhost:5173, upload a PDF or image, pick a summary length, and cl
 | Variable | Required | Description |
 |---|---|---|
 | `GROQ_API_KEY` | **Yes** | Your free API key from https://console.groq.com/keys |
-| `GROQ_MODEL` | No (has default) | Groq model id. Default: `llama-3.3-70b-versatile`. `llama-3.1-8b-instant` is a faster/cheaper alternative. |
+| `GROQ_MODEL` | No (has default) | Groq model id. Default: `openai\got-oss-20b` |
 | `PORT` | No (default `5000`) | Port the Express server listens on. |
 | `CLIENT_ORIGIN` | **Yes for CORS** | Comma-separated allowed frontend origin(s), e.g. `http://localhost:5173,https://your-app.vercel.app` |
 | `MAX_FILE_SIZE_MB` | No (default `10`) | Max upload size in MB. |

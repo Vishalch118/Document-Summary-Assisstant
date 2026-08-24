@@ -13,10 +13,6 @@ function getClient() {
   return client;
 }
 
-// Roughly caps how much extracted text we send to the model.
-// Groq's free-tier models comfortably handle well beyond this, but
-// capping keeps requests fast and avoids edge-case token-limit errors
-// on very large documents.
 const MAX_INPUT_CHARS = 60000;
 
 const LENGTH_CONFIG = {
@@ -38,7 +34,6 @@ const LENGTH_CONFIG = {
 };
 
 /**
- * Generates a summary of the given text via the Groq chat completions API.
  * @param {string} text - extracted document text
  * @param {'short'|'medium'|'long'} length
  * @returns {Promise<{ summary: string, keyPoints: string[] }>}

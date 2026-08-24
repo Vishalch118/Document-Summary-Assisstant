@@ -10,6 +10,7 @@ const Tesseract = require("tesseract.js");
  * @param {string} mimetype - the uploaded file's mime type
  * @returns {Promise<{ text: string, pageCount?: number, source: 'pdf' | 'ocr' }>}
  */
+
 async function extractText(buffer, mimetype) {
   if (mimetype === "application/pdf") {
     return extractFromPdf(buffer);
@@ -43,7 +44,6 @@ async function extractFromImage(buffer) {
   const {
     data: { text },
   } = await Tesseract.recognize(buffer, "eng", {
-    // logger left silent in production; flip to console.log for local debugging
     logger: () => {},
   });
 
